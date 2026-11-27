@@ -2,6 +2,7 @@
 
 ## 2.15.0
 
+- 2026-11-27 使用本地文件修改地图前必须确认 `caps.mapUpdateWithFile`，详见[地图 API](../reference/maps.md#modify-a-map)
 - 2026-11-18 [当前地图 API](../reference/current_map_and_pose.md#set-current-map)弃用通过内联地图数据设置当前地图
 
 ## 2.14.0

@@ -2,6 +2,7 @@
 
 ## 2.15.0
 
+- 2026-11-27 Require `caps.mapUpdateWithFile` before using file-based map updates in [Map API](../reference/maps.md#modify-map)
 - 2026-11-18 Deprecate setting the current map with inline map data in [Current Map API](../reference/current_map_and_pose.md#set-current-map)
 
 ## 2.14.0

@@ -208,6 +208,8 @@ curl -X PATCH \
 
 To replace an existing map's files without Base64 encoding, send `POST /maps/{id}` with local file paths. This is a partial update: the map ID is preserved and omitted fields remain unchanged. The filename fields are also supported by `PATCH` and `PUT`.
 
+Before using file paths to update a map, read `GET /device/info` and confirm `caps.mapUpdateWithFile` is `true`. Older devices may not support this update operation. This capability applies to file-based map updates; local-file map creation at `POST /maps/` is a separate, previously supported operation.
+
 ```bash
 curl -X POST \
   -H "Content-Type: application/json" \

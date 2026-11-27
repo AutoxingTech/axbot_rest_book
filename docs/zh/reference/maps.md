@@ -208,6 +208,8 @@ curl -X PATCH \
 
 要替换已有地图的文件而不进行 Base64 编码，请向 `POST /maps/{id}` 传入本地文件路径。这是部分更新：保留地图 ID，未提供的字段保持不变。`PATCH` 和 `PUT` 也支持这些文件路径字段。
 
+使用文件路径修改地图前，先读取 `GET /device/info` 并确认 `caps.mapUpdateWithFile` 为 `true`。较旧设备可能不支持此更新操作。此能力仅表示支持通过文件更新地图；`POST /maps/` 的本地文件创建是独立且更早已支持的操作。
+
 ```bash
 curl -X POST \
   -H "Content-Type: application/json" \
