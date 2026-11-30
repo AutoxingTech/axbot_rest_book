@@ -41,6 +41,10 @@
   // 当前激光雷达点云与静态地图的匹配程度。
   "lidar_matching_score": 0.545,
 
+  // 为 true 时，陀螺仪零偏需要重新校准。
+  // 机器人停止后会自动完成校准。
+  "needs_calibrate_gyro_bias": false, // 自 2.15.0 起
+
   // 其他调试标志。
   "lidar_matched": true,
   "wheel_slipping": false,

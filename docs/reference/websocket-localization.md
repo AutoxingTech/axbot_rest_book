@@ -42,6 +42,10 @@ Where the robot is: SLAM state, pose, global positioning results, and the barcod
   // How much the current LiDAR points match the static map.
   "lidar_matching_score": 0.545,
 
+  // True when the gyro bias needs recalibration.
+  // It is calibrated automatically when the robot stops.
+  "needs_calibrate_gyro_bias": false, // since 2.15.0
+
   // Other debugging flags.
   "lidar_matched": true,
   "wheel_slipping": false,
