@@ -212,3 +212,82 @@ curl -H "Accept: application/json" \
 ```
 
 ---
+
+## Diagnostic Logs {#diagnostic-logs}
+
+Read-only keyword and time-range queries over the local log files. Both endpoints are raw JSON: `Accept` is ignored, and they return `application/json` on success and `text/plain` on error.
+
+### Route
+
+```text
+GET /ros/diagnostics/kernel_logs
+GET /ros/diagnostics/robot_logs
+```
+
+`kernel_logs` reads `/var/log/kern.log` and its rotated files. `robot_logs` reads `/var/log/syslog` and its rotated files, keeping only records whose program is `start_all` (a bracketed PID is ignored).
+
+### Request
+
+<!-- prettier-ignore -->
+| Param | Type | Notes |
+| --- | --- | --- |
+| `keyword` | string | Required, non-empty, repeatable. Literal ASCII case-insensitive substring match on the message body; multiple values are ORed |
+| `limit` | integer | Optional, default 100, range 1-500. Returns the last matching records before grouping |
+| `start_time` | integer | Optional Unix seconds, inclusive |
+| `end_time` | integer | Optional Unix seconds, exclusive |
+
+### Response
+
+`200 application/json`. Consecutive records with the same timestamp are grouped into one entry; messages keep write order. `limit` and `truncated` are counted before grouping.
+
+```json
+{
+  "source": "syslog",
+  "truncated": false,
+  "entries": [
+    {
+      "timestamp": 1797897652,
+      "messages": ["[ WARN]: /lidar: timeout", "[ INFO]: /lidar: reconnecting"]
+    }
+  ]
+}
+```
+
+`source` is `kern.log` for `kernel_logs` and `syslog` for `robot_logs`.
+
+### Additional error codes
+
+<!-- prettier-ignore -->
+| Status | Meaning |
+| --- | --- |
+| `400` | Missing/empty keyword, unknown or repeated single-value parameter, malformed integer, out-of-range limit, or `start_time >= end_time` |
+| `503` | Index warming up, log source unreadable, decompression failed, timestamp could not be determined, query timed out, or concurrent scan limit reached |
+
+During startup, a source still being indexed returns `503` immediately with a `Retry-After` header in seconds and a JSON body containing `error`, `retry_after_sec`, `indexed_files`, and `total_files`. After startup, waiting for a missing index and scanning share a five-second budget.
+
+### Cache behavior
+
+`Cache-Control: no-cache`.
+
+### Example
+
+```bash
+curl 'http://192.168.25.25:8090/ros/diagnostics/kernel_logs?keyword=failed%20to%20reserve%20memory&start_time=1797906068&end_time=1797906069'
+```
+
+```json
+{
+  "source": "kern.log",
+  "truncated": false,
+  "entries": [
+    {
+      "timestamp": 1797906068,
+      "messages": [
+        "[    1.721473] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB"
+      ]
+    }
+  ]
+}
+```
+
+---

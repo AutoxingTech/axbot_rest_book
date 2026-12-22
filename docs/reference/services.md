@@ -5,7 +5,7 @@ Services are HTTP endpoints that trigger an action on the robot. Send an empty b
 Every endpoint uses one of two URL prefixes:
 
 - `/services/...` — a robot service. Usually `POST`; responds with JSON.
-- `/ros/...` — a service proxied from ROS. Defaults to binary protobuf and returns proto3 JSON when the request sends `Accept: application/json`. A few endpoints (map overlays, traffic info) are raw JSON.
+- `/ros/...` — a service proxied from ROS. Defaults to binary protobuf and returns proto3 JSON when the request sends `Accept: application/json`. A few endpoints (map overlays, traffic info, diagnostic logs) are raw JSON.
 
 The reference is grouped by what the service does:
 
@@ -17,7 +17,7 @@ The reference is grouped by what the service does:
 - [Perception & Sensors](./services-perception.md) — lidar and depth camera power, RGB frames, nav thumbnail, and V2X beacons.
 - [Calibration](./services-calibration.md) — IMU, gyro scale, depth cameras, duo lidar, and jack mast calibration.
 - [Network](./services-network.md) — Wi-Fi mode and route priority.
-- [System & Maintenance](./services-system.md) — power, time, restarts, error recovery, and ROS topic introspection.
+- [System & Maintenance](./services-system.md) — power, time, restarts, error recovery, ROS topic introspection, and diagnostic logs.
 
 ## Conventions {#conventions}
 
@@ -149,3 +149,5 @@ Protobuf message definitions are published as part of the [`@kingsimba/axbot-sdk
 | [`/services/clear_fall_risk_warning`](./services-system.md#clear-fall-risk-warning)                     | `POST` | Clear the fall-risk warning.                                         |
 | [`/ros/rosmaster/topics`](./services-system.md#topic-list)                                              | `GET`  | List published ROS topics with types and counts.                     |
 | [`/ros/rosmaster/topics/published_names`](./services-system.md#published-topic-names)                   | `GET`  | List the names of published ROS topics.                              |
+| [`/ros/diagnostics/kernel_logs`](./services-system.md#diagnostic-logs)                                  | `GET`  | Query kernel logs by keyword and time range.                          |
+| [`/ros/diagnostics/robot_logs`](./services-system.md#diagnostic-logs)                                   | `GET`  | Query robot logs (`start_all`) by keyword and time range.             |

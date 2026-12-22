@@ -6,5 +6,5 @@
 - [建图](./services-mapping.md) —— 地图叠加层、动态交通信息、子图查询、SLAM 地图图片。
 - [导航](./services-navigation.md) —— 一级路线规划。
 - [标定](./services-calibration.md) —— 清除陀螺仪刻度、校准顶升桅杆刻度基准。
-- [系统与维护](./services-system.md) —— 主题列表、已发布主题名称。
+- [系统与维护](./services-system.md) —— 主题列表、已发布主题名称、诊断日志。
 :::

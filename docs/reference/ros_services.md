@@ -6,5 +6,5 @@ Forwarded ROS services are no longer documented as a separate API. They now live
 - [Mapping](./services-mapping.md) — map overlays, traffic info, submap query, SLAM map image.
 - [Navigation](./services-navigation.md) — primary route planning.
 - [Calibration](./services-calibration.md) — clear gyro scale, calibrate mast tick base.
-- [System & Maintenance](./services-system.md) — topic list, published topic names.
+- [System & Maintenance](./services-system.md) — topic list, published topic names, diagnostic logs.
 :::

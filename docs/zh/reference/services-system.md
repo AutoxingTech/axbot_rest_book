@@ -212,3 +212,82 @@ curl -H "Accept: application/json" \
 ```
 
 ---
+
+## 诊断日志 (Diagnostic Logs) {#diagnostic-logs}
+
+对本地日志文件的只读关键词与时间范围查询。两个接口均为原始 JSON：忽略 `Accept`，成功返回 `application/json`，错误返回 `text/plain`。
+
+### 路由 (Route)
+
+```text
+GET /ros/diagnostics/kernel_logs
+GET /ros/diagnostics/robot_logs
+```
+
+`kernel_logs` 读取 `/var/log/kern.log` 及其轮转文件。`robot_logs` 读取 `/var/log/syslog` 及其轮转文件，仅保留程序标识为 `start_all` 的记录（忽略方括号内的 PID）。
+
+### 请求 (Request)
+
+<!-- prettier-ignore -->
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `keyword` | string | 必填、非空、可重复。对日志正文做字面 ASCII 大小写不敏感子串匹配；多个值按 OR 匹配 |
+| `limit` | integer | 可选，默认 100，范围 1-500。在分组前返回最后的匹配记录 |
+| `start_time` | integer | 可选，Unix 整数秒，包含该秒 |
+| `end_time` | integer | 可选，Unix 整数秒，排除该秒 |
+
+### 响应 (Response)
+
+`200 application/json`。连续且时间戳相同的记录合并为一组；组内 `messages` 保持写入顺序。`limit` 和 `truncated` 均按分组前的记录数计算。
+
+```json
+{
+  "source": "syslog",
+  "truncated": false,
+  "entries": [
+    {
+      "timestamp": 1797897652,
+      "messages": ["[ WARN]: /lidar: timeout", "[ INFO]: /lidar: reconnecting"]
+    }
+  ]
+}
+```
+
+`source` 对 `kernel_logs` 为 `kern.log`，对 `robot_logs` 为 `syslog`。
+
+### 附加错误码 (Additional error codes)
+
+<!-- prettier-ignore -->
+| 状态码 | 含义 |
+| --- | --- |
+| `400` | 关键词缺失或为空、未知或重复的单值参数、整数格式错误、`limit` 越界，或 `start_time >= end_time` |
+| `503` | 索引预热中、日志源不可读、解压失败、无法确定时间戳、查询超时，或并发扫描已达上限 |
+
+启动期间，仍在建索引的日志源会立即返回 `503`，带以秒为单位的 `Retry-After` 响应头，以及包含 `error`、`retry_after_sec`、`indexed_files`、`total_files` 的 JSON 响应体。启动完成后，等待缺失索引与扫描共用五秒预算。
+
+### 缓存行为 (Cache behavior)
+
+`Cache-Control: no-cache`。
+
+### 示例 (Example)
+
+```bash
+curl 'http://192.168.25.25:8090/ros/diagnostics/kernel_logs?keyword=failed%20to%20reserve%20memory&start_time=1797906068&end_time=1797906069'
+```
+
+```json
+{
+  "source": "kern.log",
+  "truncated": false,
+  "entries": [
+    {
+      "timestamp": 1797906068,
+      "messages": [
+        "[    1.721473] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB"
+      ]
+    }
+  ]
+}
+```
+
+---

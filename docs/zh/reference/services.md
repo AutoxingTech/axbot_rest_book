@@ -5,7 +5,7 @@
 接口使用两种 URL 前缀：
 
 - `/services/...` —— 机器人服务。通常为 `POST`，返回 JSON。
-- `/ros/...` —— 从 ROS 转发的服务。默认返回二进制 protobuf；请求头带 `Accept: application/json` 时返回 proto3 JSON。少数接口（地图叠加层、动态交通信息）为原始 JSON。
+- `/ros/...` —— 从 ROS 转发的服务。默认返回二进制 protobuf；请求头带 `Accept: application/json` 时返回 proto3 JSON。少数接口（地图叠加层、动态交通信息、诊断日志）为原始 JSON。
 
 参考手册按功能分组：
 
@@ -17,7 +17,7 @@
 - [感知与传感器](./services-perception.md) —— 激光雷达与深度摄像头电源、RGB 图像、导航缩略图与 V2X 信标。
 - [标定](./services-calibration.md) —— IMU、陀螺仪刻度、深度摄像头、双激光雷达与顶升桅杆标定。
 - [网络](./services-network.md) —— Wi-Fi 模式与路由优先级。
-- [系统与维护](./services-system.md) —— 电源、时间、重启、错误恢复与 ROS 主题内省。
+- [系统与维护](./services-system.md) —— 电源、时间、重启、错误恢复、ROS 主题内省与诊断日志。
 
 ## 约定 (Conventions) {#conventions}
 
@@ -149,3 +149,5 @@ Protobuf 消息定义随 [`@kingsimba/axbot-sdk`](https://www.npmjs.com/package/
 | [`/services/clear_fall_risk_warning`](./services-system.md#clear-fall-risk-warning)                     | `POST`     | 清除跌落风险警告。                                     |
 | [`/ros/rosmaster/topics`](./services-system.md#topic-list)                                              | `GET`      | 列出已发布的 ROS 主题及其类型和数量。                   |
 | [`/ros/rosmaster/topics/published_names`](./services-system.md#published-topic-names)                   | `GET`      | 列出已发布 ROS 主题的名称。                             |
+| [`/ros/diagnostics/kernel_logs`](./services-system.md#diagnostic-logs)                                  | `GET`      | 按关键词与时间范围查询内核日志。                       |
+| [`/ros/diagnostics/robot_logs`](./services-system.md#diagnostic-logs)                                   | `GET`      | 按关键词与时间范围查询机器人（`start_all`）日志。      |
