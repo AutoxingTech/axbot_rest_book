@@ -148,6 +148,7 @@ Protobuf 消息定义随 [`@kingsimba/axbot-sdk`](https://www.npmjs.com/package/
 | [`/services/clear_range_data_all_zero_error`](./services-system.md#clear-range-data-all-zero-error)     | `POST`     | 清除“距离数据全为零”的激光雷达错误。                    |
 | [`/services/clear_fall_risk_warning`](./services-system.md#clear-fall-risk-warning)                     | `POST`     | 清除跌落风险警告。                                     |
 | [`/ros/rosmaster/topics`](./services-system.md#topic-list)                                              | `GET`      | 列出已发布的 ROS 主题及其类型和数量。                   |
+| [`/ros/rosmaster/params`](./services-system.md#ros-params) | `GET` | 按命名空间读取 ROS 参数。 |
 | [`/ros/rosmaster/topics/published_names`](./services-system.md#published-topic-names)                   | `GET`      | 列出已发布 ROS 主题的名称。                             |
 | [`/ros/diagnostics/kernel_logs`](./services-system.md#diagnostic-logs)                                  | `GET`      | 按关键词与时间范围查询内核日志。                       |
 | [`/ros/diagnostics/robot_logs`](./services-system.md#diagnostic-logs)                                   | `GET`      | 按关键词与时间范围查询机器人（`start_all`）日志。      |

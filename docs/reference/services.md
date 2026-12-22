@@ -148,6 +148,7 @@ Protobuf message definitions are published as part of the [`@kingsimba/axbot-sdk
 | [`/services/clear_range_data_all_zero_error`](./services-system.md#clear-range-data-all-zero-error)     | `POST` | Clear the “range data all zero” lidar error.                          |
 | [`/services/clear_fall_risk_warning`](./services-system.md#clear-fall-risk-warning)                     | `POST` | Clear the fall-risk warning.                                         |
 | [`/ros/rosmaster/topics`](./services-system.md#topic-list)                                              | `GET`  | List published ROS topics with types and counts.                     |
+| [`/ros/rosmaster/params`](./services-system.md#ros-params) | `GET` | Read ROS parameters by namespace. |
 | [`/ros/rosmaster/topics/published_names`](./services-system.md#published-topic-names)                   | `GET`  | List the names of published ROS topics.                              |
 | [`/ros/diagnostics/kernel_logs`](./services-system.md#diagnostic-logs)                                  | `GET`  | Query kernel logs by keyword and time range.                          |
 | [`/ros/diagnostics/robot_logs`](./services-system.md#diagnostic-logs)                                   | `GET`  | Query robot logs (`start_all`) by keyword and time range.             |

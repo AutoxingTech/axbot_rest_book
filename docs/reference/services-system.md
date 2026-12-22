@@ -170,6 +170,35 @@ curl -H "Accept: application/json" \
 
 ---
 
+## ROS Parameters {#ros-params}
+
+`GET /ros/rosmaster/params` reads the ROS parameter tree without modifying it. Send no request body.
+
+Omit `ns` or use `ns=/` for the full tree. Repeat `ns` to select multiple paths. Leading and trailing slashes are ignored. The response preserves ancestor objects and omits missing parameters.
+
+```bash
+curl http://192.168.25.25:8090/ros/rosmaster/params
+curl 'http://192.168.25.25:8090/ros/rosmaster/params?ns=camera/fps&ns=robot/frame_id'
+```
+
+Example filtered response:
+
+```json
+{
+  "params": {
+    "camera": { "fps": 30 },
+    "robot": { "frame_id": "base_link" }
+  }
+}
+```
+
+Success returns `200 application/json` regardless of `Accept`, with `Cache-Control: no-store`. An empty tree returns `{"params":{}}`. Object keys are sorted. Arrays and scalar values retain their JSON types. XML-RPC dates and binary data become UTC ISO 8601 and Base64 strings respectively. Non-finite numbers become `"inf"`, `"-inf"` or `"nan"`.
+
+- `400`: Empty `ns` or an unknown query parameter.
+- `500`: ROS master is unreachable or `getParam` failed.
+
+---
+
 ## Published Topic Names {#published-topic-names}
 
 Returns only the names of topics that have at least one publisher.

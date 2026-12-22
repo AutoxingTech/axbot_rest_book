@@ -170,6 +170,35 @@ curl -H "Accept: application/json" \
 
 ---
 
+## ROS 参数 (ROS Parameters) {#ros-params}
+
+`GET /ros/rosmaster/params` 只读查询 ROS 参数树。请求不带正文。
+
+省略 `ns` 或使用 `ns=/` 可获取完整参数树。可重复指定 `ns` 来选择多个路径，路径首尾的斜杠会被忽略。响应保留上级对象，省略不存在的参数。
+
+```bash
+curl http://192.168.25.25:8090/ros/rosmaster/params
+curl 'http://192.168.25.25:8090/ros/rosmaster/params?ns=camera/fps&ns=robot/frame_id'
+```
+
+过滤后的响应示例：
+
+```json
+{
+  "params": {
+    "camera": { "fps": 30 },
+    "robot": { "frame_id": "base_link" }
+  }
+}
+```
+
+成功时始终返回 `200 application/json` 和 `Cache-Control: no-store`，不受 `Accept` 影响。空参数树返回 `{"params":{}}`。对象的键按字典序排列。数组和标量保留对应的 JSON 类型。XML-RPC 日期和二进制数据分别转换为 UTC ISO 8601 和 Base64 字符串。非有限数值转换为 `"inf"`、`"-inf"` 或 `"nan"`。
+
+- `400`：`ns` 为空或包含未知查询参数。
+- `500`：无法连接 ROS master 或 `getParam` 调用失败。
+
+---
+
 ## Published Topic Names (已发布主题名称) {#published-topic-names}
 
 返回至少有一个发布者的主题名称列表。

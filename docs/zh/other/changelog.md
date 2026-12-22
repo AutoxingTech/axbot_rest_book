@@ -2,6 +2,7 @@
 
 ## 2.15.0
 
+- 2026-12-22 新增 [ROS 参数查询](../reference/services-system.md#ros-params)，支持按命名空间过滤
 - 2026-12-22 添加[诊断日志](../reference/services-system.md#diagnostic-logs)接口，可按关键词与时间范围查询内核日志和机器人日志
 - 2026-11-30 在 [/slam/state](../reference/websocket-localization.md#positioning-state) 新增 `needs_calibrate_gyro_bias` 字段
 - 2026-11-27 使用本地文件修改地图前必须确认 `caps.mapUpdateWithFile`，详见[地图 API](../reference/maps.md#modify-a-map)
