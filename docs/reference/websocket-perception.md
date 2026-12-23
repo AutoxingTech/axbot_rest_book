@@ -69,31 +69,16 @@ Commonly used topic names include:
 
 ## Ultrasonic Echo Point Cloud {#ultrasonic-echo-point-cloud}
 
-Echo points reported by the ultrasonic sensors, transformed into the world frame.
-The payload uses the same point cloud format as the per-device LiDAR clouds above;
-`intensity` is present only when the sensor provides it.
+Since 2.15.0
 
-```json
-{
-  "topic": "/ultrasonic_echoes/points2",
-  "stamp": 1764131400.512,
-  "fields": [
-    {
-      "name": "x",
-      "data_type": "f32"
-    },
-    {
-      "name": "y",
-      "data_type": "f32"
-    },
-    {
-      "name": "z",
-      "data_type": "f32"
-    }
-  ],
-  "data": "QphAQHPLmkHDpvk/xcTEPk+RQED22ppBp6..." // Base64-encoded binary data.
-}
-```
+Echo points reported by the ultrasonic sensors, transformed into the world frame (`map`).
+
+This topic uses the [protobuf frame format](./websocket.md#protobuf-messages), with wrapper type `POINT_CLOUD` (1) and payload `point_cloud` (field 10). The payload is [`ax_proto_msgs.PointCloud`](https://github.com/AutoxingTech/axbot-ts-sdk/blob/master/src/proto/point_cloud.proto):
+
+- `header.frame_id` is `"map"`, `header.stamp_nsec` is epoch nanoseconds.
+- `point_number` is the number of points, `center_x/y/z` their reference origin.
+- `resolution` is 0.001 m. Each point is `center + (xs[i], ys[i], zs[i]) * resolution`; with `is_delta_encoded` set, add each value to the previous one (the first starts from 0) before applying the offset.
+- `intensities`, `probabilities`, `oris`, and `speeds` are set only when the source cloud carries the matching field; the ultrasonic cloud has none of them.
 
 ## Vision Detected Objects {#vision-detected-objects}
 

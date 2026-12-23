@@ -69,30 +69,16 @@
 
 ## 超声波回波点云 (Ultrasonic Echo Point Cloud) {#ultrasonic-echo-point-cloud}
 
-超声波传感器上报的回波点，坐标位于世界坐标系中。
-数据格式与上文单个激光雷达设备的点云相同；仅当传感器提供强度时才包含 `intensity`。
+自 2.15.0 起
 
-```json
-{
-  "topic": "/ultrasonic_echoes/points2",
-  "stamp": 1764131400.512,
-  "fields": [
-    {
-      "name": "x",
-      "data_type": "f32"
-    },
-    {
-      "name": "y",
-      "data_type": "f32"
-    },
-    {
-      "name": "z",
-      "data_type": "f32"
-    }
-  ],
-  "data": "QphAQHPLmkHDpvk/xcTEPk+RQED22ppBp6..." // Base64 编码的二进制数据。
-}
-```
+超声波传感器上报的回波点，坐标位于世界坐标系（`map`）中。
+
+此 Topic 使用 [protobuf 帧格式](./websocket.md#protobuf-messages)，其 wrapper 类型为 `POINT_CLOUD` (1)，负载为 `point_cloud`（字段 10）。负载是 [`ax_proto_msgs.PointCloud`](https://github.com/AutoxingTech/axbot-ts-sdk/blob/master/src/proto/point_cloud.proto)：
+
+- `header.frame_id` 为 `"map"`，`header.stamp_nsec` 为纳秒级 epoch 时间戳。
+- `point_number` 为点数，`center_x/y/z` 为点的参考原点。
+- `resolution` 为 0.001 m。每个点的坐标为 `center + (xs[i], ys[i], zs[i]) * resolution`；`is_delta_encoded` 为 true 时，需先将每个值累加到前一个值（第一个从 0 开始）再乘以 `resolution`。
+- 仅当源点云带对应字段时才会设置 `intensities`、`probabilities`、`oris`、`speeds`；超声波点云不包含这些字段。
 
 ## 视觉检测对象 (Vision Detected Objects) {#vision-detected-objects}
 
