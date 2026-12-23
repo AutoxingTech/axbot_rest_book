@@ -2,6 +2,8 @@
 
 ## 2.15.0
 
+- 2026-12-23 Add [/ultrasonic_echoes/points2](../reference/websocket-perception.md#ultrasonic-echo-point-cloud) WebSocket topic
+- 2026-12-23 Fix `cell_voltage` field name in [/battery_state](../reference/websocket-system.md#detailed-battery-state)
 - 2026-12-22 Add [ROS Parameters](../reference/services-system.md#ros-params) with optional namespace filters
 - 2026-12-22 Add [Diagnostic Logs](../reference/services-system.md#diagnostic-logs) endpoints to query kernel and robot logs by keyword and time range
 - 2026-11-30 Add `needs_calibrate_gyro_bias` in [/slam/state](../reference/websocket-localization.md#positioning-state)

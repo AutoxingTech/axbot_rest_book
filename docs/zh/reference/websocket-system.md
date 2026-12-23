@@ -31,7 +31,7 @@
   "current": 3.6, // 电池电流。通常充电时为负，运行时为正。
   "percentage": 0.64, // 电池百分比。
   "power_supply_status": "discharging", // charging/discharging/full。
-  "cell_voltages": [4.141, 4.138, 4.139, 4.133, 4.136, 4.138, 4.138],
+  "cell_voltage": [4.141, 4.138, 4.139, 4.133, 4.136, 4.138, 4.138],
   "capacity": 14.0, // Ah
   "design_capacity": 15.0, // Ah
   "state_of_health": 0.93, // 百分比。

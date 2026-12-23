@@ -67,6 +67,33 @@
 }
 ```
 
+## 超声波回波点云 (Ultrasonic Echo Point Cloud) {#ultrasonic-echo-point-cloud}
+
+超声波传感器上报的回波点，坐标位于世界坐标系中。
+数据格式与上文单个激光雷达设备的点云相同；仅当传感器提供强度时才包含 `intensity`。
+
+```json
+{
+  "topic": "/ultrasonic_echoes/points2",
+  "stamp": 1764131400.512,
+  "fields": [
+    {
+      "name": "x",
+      "data_type": "f32"
+    },
+    {
+      "name": "y",
+      "data_type": "f32"
+    },
+    {
+      "name": "z",
+      "data_type": "f32"
+    }
+  ],
+  "data": "QphAQHPLmkHDpvk/xcTEPk+RQED22ppBp6..." // Base64 编码的二进制数据。
+}
+```
+
 ## 视觉检测对象 (Vision Detected Objects) {#vision-detected-objects}
 
 ::: warning

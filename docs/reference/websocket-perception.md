@@ -67,6 +67,34 @@ Commonly used topic names include:
 }
 ```
 
+## Ultrasonic Echo Point Cloud {#ultrasonic-echo-point-cloud}
+
+Echo points reported by the ultrasonic sensors, transformed into the world frame.
+The payload uses the same point cloud format as the per-device LiDAR clouds above;
+`intensity` is present only when the sensor provides it.
+
+```json
+{
+  "topic": "/ultrasonic_echoes/points2",
+  "stamp": 1764131400.512,
+  "fields": [
+    {
+      "name": "x",
+      "data_type": "f32"
+    },
+    {
+      "name": "y",
+      "data_type": "f32"
+    },
+    {
+      "name": "z",
+      "data_type": "f32"
+    }
+  ],
+  "data": "QphAQHPLmkHDpvk/xcTEPk+RQED22ppBp6..." // Base64-encoded binary data.
+}
+```
+
 ## Vision Detected Objects {#vision-detected-objects}
 
 ::: warning

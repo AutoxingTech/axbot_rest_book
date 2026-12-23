@@ -31,7 +31,7 @@ Since 2.11.0
   "current": 3.6, // Battery current. Generally negative when charging and positive when running.
   "percentage": 0.64, // Battery percentage.
   "power_supply_status": "discharging", // charging/discharging/full.
-  "cell_voltages": [4.141, 4.138, 4.139, 4.133, 4.136, 4.138, 4.138],
+  "cell_voltage": [4.141, 4.138, 4.139, 4.133, 4.136, 4.138, 4.138],
   "capacity": 14.0, // Ah
   "design_capacity": 15.0, // Ah
   "state_of_health": 0.93, // Percentage.

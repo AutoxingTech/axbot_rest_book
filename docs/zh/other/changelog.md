@@ -2,6 +2,8 @@
 
 ## 2.15.0
 
+- 2026-12-23 添加 [/ultrasonic_echoes/points2](../reference/websocket-perception.md#ultrasonic-echo-point-cloud) WebSocket 主题
+- 2026-12-23 修正 [/battery_state](../reference/websocket-system.md#detailed-battery-state) 中 `cell_voltage` 字段名
 - 2026-12-22 新增 [ROS 参数查询](../reference/services-system.md#ros-params)，支持按命名空间过滤
 - 2026-12-22 添加[诊断日志](../reference/services-system.md#diagnostic-logs)接口，可按关键词与时间范围查询内核日志和机器人日志
 - 2026-11-30 在 [/slam/state](../reference/websocket-localization.md#positioning-state) 新增 `needs_calibrate_gyro_bias` 字段

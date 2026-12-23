@@ -113,6 +113,7 @@ Topic 按功能分组：
 | ---------------------------------------------------------------------------- | ------------------------------------------------- |
 | [`/scan_matched_points2`](./websocket-perception.md#point-cloud-used-for-slam) | 用于 SLAM 的组合激光雷达点云。                  |
 | [`/horizontal_laser_2d/matched`](./websocket-perception.md#point-cloud-for-individual-lidar-devices) | 用于调试的单个设备点云。 |
+| [`/ultrasonic_echoes/points2`](./websocket-perception.md#ultrasonic-echo-point-cloud) | 超声波传感器的回波点。   |
 | [`/vision_detected_objects`](./websocket-perception.md#vision-detected-objects) | 视觉系统检测到的对象（实验性）。                |
 | [`/rgb_cameras/front/video`](./websocket-perception.md#rgb-video-stream)     | RGB 摄像头的 H.264 视频。                         |
 | [`/rgb_cameras/front/compressed`](./websocket-perception.md#rgb-image-stream) | RGB 摄像头的 JPEG 图像。                         |

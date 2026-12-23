@@ -113,6 +113,7 @@ Topics are grouped by function:
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [`/scan_matched_points2`](./websocket-perception.md#point-cloud-used-for-slam) | Combined LiDAR point cloud used for SLAM.                      |
 | [`/horizontal_laser_2d/matched`](./websocket-perception.md#point-cloud-for-individual-lidar-devices) | Per-device point cloud for debugging. |
+| [`/ultrasonic_echoes/points2`](./websocket-perception.md#ultrasonic-echo-point-cloud) | Echo points from the ultrasonic sensors.               |
 | [`/vision_detected_objects`](./websocket-perception.md#vision-detected-objects) | Objects detected by the vision system (experimental).         |
 | [`/rgb_cameras/front/video`](./websocket-perception.md#rgb-video-stream)     | H.264 video from the RGB cameras.                               |
 | [`/rgb_cameras/front/compressed`](./websocket-perception.md#rgb-image-stream) | JPEG stills from the RGB cameras.                              |
